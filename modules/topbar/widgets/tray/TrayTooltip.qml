@@ -12,7 +12,8 @@ TrayPopup {
 
     animated: false
     isOpen: shown && (title !== "" || description !== "")
-    implicitWidth: Math.min(TrayConsts.Tooltip.MAX_WIDTH, Math.max(titleText.implicitWidth, descText.visible ? descText.implicitWidth : 0) + TrayConsts.Tooltip.PADDING_X)
+    // Rounded up: a window narrower than the text by a fraction of a pixel would elide it.
+    implicitWidth: Math.min(TrayConsts.Tooltip.MAX_WIDTH, Math.ceil(Math.max(titleText.implicitWidth, descText.visible ? descText.implicitWidth : 0)) + TrayConsts.Tooltip.PADDING_X)
     implicitHeight: col.implicitHeight + TrayConsts.Tooltip.PADDING_Y
 
     Column {
