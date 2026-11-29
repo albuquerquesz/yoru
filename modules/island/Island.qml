@@ -4,6 +4,7 @@ import "../speech/qml"
 import "../speech/state"
 import "../topbar/widgets"
 import "../wallpaper/state"
+import "consts/IslandTrayConsts.js" as IslandTrayConsts
 import "../common"
 import qs.services
 import QtQuick
@@ -13,6 +14,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.Pipewire
 import Quickshell.Wayland
+import Quickshell.Widgets
 
 // "Dynamic Island" shown instead of the top bar (layout.topbar.mode = "island").
 //
@@ -133,6 +135,8 @@ PanelWindow {
             return volumeView;
         case "network":
             return networkView;
+        case "tray":
+            return trayView;
         case "idle":
             return idleView;
         default:
@@ -212,6 +216,18 @@ PanelWindow {
             // Only announce when playback starts; pausing/closing just updates the glance icon.
             if (PlayerService.isPlaying)
                 root.surface("player");
+        }
+    }
+
+    // A tray app that asks for attention surfaces as an event (events: "tray").
+    property var trayEvent: null
+
+    Connections {
+        target: TrayService
+
+        function onAttentionRaised(item) {
+            root.trayEvent = item;
+            root.surface("tray");
         }
     }
 
@@ -570,6 +586,10 @@ PanelWindow {
                     color: Appearance.colors.textPrimary
                 }
 
+                IslandTrayIndicator {
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+
                 BatteryIcon {
                     probe: battery
                     visible: battery.present
@@ -656,6 +676,46 @@ PanelWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.networkConnected ? "Connected" : "Not connected"
                 font.bold: true
+            }
+        }
+    }
+
+    // A tray app asked for attention: its icon, title and description.
+    Component {
+        id: trayView
+
+        Row {
+            id: trayRow
+
+            readonly property var app: root.trayEvent
+            readonly property real textMax: root.sizes.maxWidth - root.sizes.padding * 2 - IslandTrayConsts.Event.RESERVED_WIDTH
+
+            spacing: 10
+
+            WorkspaceBadge {
+                anchors.verticalCenter: parent.verticalCenter
+            }
+
+            IconImage {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: trayRow.app !== null
+                implicitSize: IslandTrayConsts.Event.ICON_SIZE
+                source: trayRow.app ? trayRow.app.icon : ""
+            }
+
+            IslandText {
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.min(implicitWidth, trayRow.textMax)
+                text: trayRow.app ? (trayRow.app.tooltipTitle || trayRow.app.title) : ""
+                font.bold: true
+            }
+
+            IslandText {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: text !== ""
+                width: Math.min(implicitWidth, IslandTrayConsts.Event.DESCRIPTION_MAX_WIDTH)
+                text: trayRow.app ? trayRow.app.tooltipDescription : ""
+                color: Appearance.colors.textSecondary
             }
         }
     }

@@ -38,6 +38,19 @@ Singleton {
     readonly property var visibleItems: cfg.collapse ? shown.filter(item => isPinned(item)) : shown
     readonly property var overflowItems: cfg.collapse ? shown.filter(item => !isPinned(item)) : []
 
+    // Shown items that ask for attention (NeedsAttention), and a signal when one starts to.
+    readonly property var attentionItems: shown.filter(item => item.status === Status.NeedsAttention)
+    property var attentionSeen: []
+
+    signal attentionRaised(var item)
+
+    onAttentionItemsChanged: {
+        const raised = TrayItems.added(attentionSeen, attentionItems);
+        attentionSeen = attentionItems;
+        for (const item of raised)
+            attentionRaised(item);
+    }
+
     // Hidden entries that no registered item matches (the app is not running).
     readonly property var hiddenOffline: hiddenEntries.filter(e => !allItems.some(item => TrayItems.matchIndex([e], item) >= 0))
 

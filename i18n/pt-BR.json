@@ -184,7 +184,8 @@
       "description": "Eventos que abrem a Island por conta própria.",
       "player": "Player",
       "volume": "Volume",
-      "network": "Rede"
+      "network": "Rede",
+      "tray": "Bandeja"
     },
     "shape": {
       "label": "Tamanho e forma",
@@ -633,6 +634,10 @@
       "islandIconSize": {
         "label": "Tamanho dos ícones na Island",
         "description": "Tamanho dos ícones da bandeja na Island aberta."
+      },
+      "islandIndicator": {
+        "label": "Bandeja na pílula da Island",
+        "description": "Mostra um glifo da bandeja com o número de apps à direita da Island fechada; ganha um ponto quando um app pede atenção."
       },
       "islandLabels": {
         "label": "Nomes na Island",

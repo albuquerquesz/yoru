@@ -68,6 +68,7 @@ JsonAdapter {
             property int iconSize: 16
             property int spacing: 6
             property int islandIconSize: 28 // icon size in the opened Island popover
+            property bool islandIndicator: true // tray glyph and count on the right of the collapsed Island pill
             property bool islandLabels: true // app names under the icons in the Island popover
             property bool hidePassive: false // hide items that report the Passive status
             property list<string> blacklist: [] // item ids/titles never shown

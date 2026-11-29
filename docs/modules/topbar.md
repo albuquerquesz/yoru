@@ -36,11 +36,11 @@ The `tray` widget shows the status icons of background apps (OpenWhispr, Discord
 
 An item that reports `NeedsAttention` gets an accent dot, and a `Passive` item is dimmed (or hidden with `hidePassive`). A click anywhere outside the menu closes it.
 
-Options live under `modules.tray` (see [Configuration](../configuration.md#modules)): `iconSize`, `spacing`, `hidePassive`, `blacklist`, `pinned`, `collapse`, `islandIconSize` and `islandLabels`. `blacklist` entries are never shown. `pinned` entries come first, in the order listed. With `collapse` on, only pinned items stay in the bar and the rest sit behind a "⋯" button that opens a popover. An entry matches an item by its id or its title, case-insensitively. Some apps publish an id that changes between runs (it can include a process id), so use the title for those.
+Options live under `modules.tray` (see [Configuration](../configuration.md#modules)): `iconSize`, `spacing`, `hidePassive`, `blacklist`, `pinned`, `collapse`, `islandIconSize`, `islandIndicator` and `islandLabels`. `blacklist` entries are never shown. `pinned` entries come first, in the order listed. With `collapse` on, only pinned items stay in the bar and the rest sit behind a "⋯" button that opens a popover. An entry matches an item by its id or its title, case-insensitively. Some apps publish an id that changes between runs (it can include a process id), so use the title for those.
 
 Settings > Top bar > Tray items lists the apps registered right now with a show/hide switch and a pin button, lets you reorder the pinned ones, and lists the hidden entries of apps that are not running so you can show them again.
 
-The tray also appears in the opened [Dynamic Island](island.md), as a section of large icons with names (`islandIconSize`, `islandLabels`); it does not use the bar zones.
+The tray also appears in the opened [Dynamic Island](island.md), as a section of large icons with names (`islandIconSize`, `islandLabels`), plus a glyph with the app count on the collapsed pill (`islandIndicator`) and, with `"tray"` in `modules.island.events`, a brief expansion when an app asks for attention; it does not use the bar zones.
 
 ## Voice dictation
 

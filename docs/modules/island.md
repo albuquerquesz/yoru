@@ -23,9 +23,9 @@ The default mode is `"bar"` (the [top bar](topbar.md)). By default the Island re
 
 ## Views
 
-**Collapsed.** The pill shows, left to right: a mini waveform while audio plays (or a Spotify glyph, green while playing and dimmed while paused, when there is a track but no waveform), memory usage, the current workspace number badge, then the clock in the center, then the network state (Wi-Fi style icon, red when offline), a Bluetooth glyph while a device is connected, and a phone-style battery with a charge bolt (hidden without a laptop battery).
+**Collapsed.** The pill shows, left to right: a mini waveform while audio plays (or a Spotify glyph, green while playing and dimmed while paused, when there is a track but no waveform), memory usage, the current workspace number badge, then the clock in the center, then the network state (Wi-Fi style icon, red when offline), a Bluetooth glyph while a device is connected, a tray glyph with the number of tray apps (with an accent dot while one asks for attention; `modules.tray.islandIndicator`), and a phone-style battery with a charge bolt (hidden without a laptop battery).
 
-**Events.** Changes in `player` (a new track, or playback starting), `volume` and `network` briefly grow the Island to show the new value, then it collapses again after `autoCollapseMs`. Events are ignored for the first moments after the shell starts. Voice dictation takes the Island over while recording, with the waveform and (optionally) the live text, see [Dictation](dictation.md).
+**Events.** Changes in `player` (a new track, or playback starting), `volume`, `network` and `tray` (a tray app starts asking for attention: the Island shows its icon, title and description) briefly grow the Island to show the new value, then it collapses again after `autoCollapseMs`. Events are ignored for the first moments after the shell starts. Voice dictation takes the Island over while recording, with the waveform and (optionally) the live text, see [Dictation](dictation.md).
 
 **Popover.** Click the island (or use IPC) to open it; click again to close. It shows:
 
@@ -42,7 +42,7 @@ The default mode is `"bar"` (the [top bar](topbar.md)). By default the Island re
 | Key | Effect |
 |---|---|
 | `layout.topbar.mode` | `"island"` switches from the bar to the Island. |
-| `modules.island.events` | Which events briefly expand the Island: any of `"player"`, `"volume"`, `"network"`. Empty disables them. |
+| `modules.island.events` | Which events briefly expand the Island: any of `"player"`, `"volume"`, `"network"`, `"tray"` (an app asks for attention). Empty disables them. The default does not include `"tray"`. |
 | `modules.island.autoCollapseMs` | How long an event stays visible (default `2500`). |
 | `modules.island.expandOnHover` | Hovering also opens the popover; a click always does (default `false`). |
 | `modules.island.closeOnLeave` | The popover closes shortly after the cursor leaves it (default `false`). |

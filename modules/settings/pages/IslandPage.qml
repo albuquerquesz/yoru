@@ -48,6 +48,10 @@ SettingsPage {
         {
             value: "network",
             label: I18n.tr("island.events.network")
+        },
+        {
+            value: "tray",
+            label: I18n.tr("island.events.tray")
         }
     ]
 

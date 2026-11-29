@@ -114,13 +114,14 @@ Widget tokens for `topbar.*` are `"workspaces"`, `"clock"`, `"player"`, `"memory
 | `island.autoHide` | bool | `false` | Hidden until the cursor reaches the top-center of the screen. |
 | `island.monitor` | string | `""` | Output name (for example `"eDP-1"`); empty means the first screen. |
 | `island.reserveSpace` | bool | `false` | Keep tiled windows below the idle pill. Ignored with `autoHide`. |
-| `island.events` | list of strings | `["player", "volume", "network"]` | Which events briefly expand the Island; empty disables them. |
+| `island.events` | list of strings | `["player", "volume", "network"]` | Which events briefly expand the Island: `"player"`, `"volume"`, `"network"` and `"tray"`; empty disables them. |
 | `island.showTranscript` | bool | `true` | Show the live dictation text next to the waveform. |
 | `island.showWorkspace` | bool | `true` | Show the workspace number badge in the collapsed Island. |
 | `island.wallpaperInIsland` | bool | `false` | Open the wallpaper picker inside the Island instead of the overlay (needs `wallpaper.enabled`). |
 | `tray.iconSize` | int | `16` | Size of each [tray](modules/topbar.md#system-tray) icon, in pixels. |
 | `tray.spacing` | int | `6` | Gap between tray icons. |
 | `tray.islandIconSize` | int | `28` | Size of the tray icons in the opened [Island](modules/island.md) popover. |
+| `tray.islandIndicator` | bool | `true` | Show a tray glyph with the app count on the right of the collapsed Island pill. |
 | `tray.islandLabels` | bool | `true` | Show each app's name under its icon in the Island popover. |
 | `tray.hidePassive` | bool | `false` | Hide tray items that report the Passive status. |
 | `tray.blacklist` | list of strings | `[]` | Tray item ids or titles that are never shown. |

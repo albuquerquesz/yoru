@@ -184,7 +184,8 @@
       "description": "Events that open the Island on their own.",
       "player": "Player",
       "volume": "Volume",
-      "network": "Network"
+      "network": "Network",
+      "tray": "Tray"
     },
     "shape": {
       "label": "Size and shape",
@@ -633,6 +634,10 @@
       "islandIconSize": {
         "label": "Icon size in the Island",
         "description": "Size of the tray icons in the opened Island."
+      },
+      "islandIndicator": {
+        "label": "Tray in the Island pill",
+        "description": "Shows a tray glyph with the number of apps on the right of the collapsed Island; it gets a dot when an app asks for attention."
       },
       "islandLabels": {
         "label": "Names in the Island",

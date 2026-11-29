@@ -64,3 +64,8 @@ function moveEntry(list, from, to) {
     out.splice(to, 0, e);
     return out;
 }
+
+// Items of `next` that were not in `prev` (by identity).
+function added(prev, next) {
+    return next.filter(item => prev.indexOf(item) < 0);
+}

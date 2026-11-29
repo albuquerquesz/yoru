@@ -45,6 +45,11 @@ SettingsPage {
             to: 48
         }
         SwitchRow {
+            path: "modules.tray.islandIndicator"
+            title: I18n.tr("topbar.tray.islandIndicator.label")
+            description: I18n.tr("topbar.tray.islandIndicator.description")
+        }
+        SwitchRow {
             path: "modules.tray.islandLabels"
             title: I18n.tr("topbar.tray.islandLabels.label")
             description: I18n.tr("topbar.tray.islandLabels.description")
