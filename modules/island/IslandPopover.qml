@@ -7,7 +7,7 @@ import Quickshell
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
 
-// Content of the opened island: the usual workspace switcher on top, then a
+// Content of the opened island: the usual workspace switcher (and the system tray) on top, then a
 // grid of quick-setting tiles, 3 per row (volume, network, bluetooth, memory, battery, spotify).
 Column {
     id: root
@@ -187,6 +187,19 @@ Column {
         spacing: 10
 
         WorkSpaces {}
+
+        // System tray: only when some app has a tray icon.
+        Card {
+            visible: trayRow.hasContent
+            Layout.fillHeight: true
+            implicitWidth: trayRow.implicitWidth + 8
+
+            Tray {
+                id: trayRow
+                card: false
+                anchors.centerIn: parent
+            }
+        }
 
         Card {
             Layout.fillWidth: true

@@ -158,8 +158,10 @@ PanelWindow {
                 delegate: Loader {
                     required property string modelData
                     sourceComponent: root.widgetComponent(modelData)
-                    // A widget that hides itself (battery, tray...) must not leave a gap.
-                    visible: item === null || item.visible
+                    // A widget with nothing to show reports a zero width (the tray when empty);
+                    // its slot is dropped so it leaves no gap. Not tied to item.visible, which
+                    // is false while this Loader is hidden and would never come back.
+                    visible: item === null || item.implicitWidth > 0
                 }
             }
         }
@@ -178,8 +180,10 @@ PanelWindow {
                 delegate: Loader {
                     required property string modelData
                     sourceComponent: root.widgetComponent(modelData)
-                    // A widget that hides itself (battery, tray...) must not leave a gap.
-                    visible: item === null || item.visible
+                    // A widget with nothing to show reports a zero width (the tray when empty);
+                    // its slot is dropped so it leaves no gap. Not tied to item.visible, which
+                    // is false while this Loader is hidden and would never come back.
+                    visible: item === null || item.implicitWidth > 0
                 }
             }
         }
@@ -199,8 +203,10 @@ PanelWindow {
                 delegate: Loader {
                     required property string modelData
                     sourceComponent: root.widgetComponent(modelData)
-                    // A widget that hides itself (battery, tray...) must not leave a gap.
-                    visible: item === null || item.visible
+                    // A widget with nothing to show reports a zero width (the tray when empty);
+                    // its slot is dropped so it leaves no gap. Not tied to item.visible, which
+                    // is false while this Loader is hidden and would never come back.
+                    visible: item === null || item.implicitWidth > 0
                 }
             }
         }
