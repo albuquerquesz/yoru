@@ -92,7 +92,7 @@ Purely structural settings.
 | `dock.previewMaxWindows` | int | `3` | Most windows previewed per app. |
 | `dock.position` | string | `"bottom"` | Reserved: the value is stored but not read; the dock always anchors to the bottom. |
 
-Widget tokens for `topbar.*` are `"workspaces"`, `"clock"`, `"player"`, `"memory"`, `"network"`, `"bluetooth"`, `"volume"` and `"battery"`. Move a token between arrays, or reorder it within one, to change where it renders. Leaving any of the three arrays (or `dock.items`) empty renders nothing in that spot; it does not fall back to a default. An unknown token renders nothing (for `dock.items` it still takes up one icon gap, which looks like uneven padding).
+Widget tokens for `topbar.*` are `"workspaces"`, `"clock"`, `"player"`, `"memory"`, `"network"`, `"bluetooth"`, `"volume"`, `"battery"` and `"tray"`. Move a token between arrays, or reorder it within one, to change where it renders. Leaving any of the three arrays (or `dock.items`) empty renders nothing in that spot; it does not fall back to a default. An unknown token renders nothing (for `dock.items` it still takes up one icon gap, which looks like uneven padding).
 
 `dock.items` is a single row, so `"player"` can only go before or after `"apps"`: `["player", "apps"]` for the left edge, `["apps", "player"]` for the right edge. See [Dock](modules/dock.md) and [Top bar](modules/topbar.md).
 
@@ -118,6 +118,12 @@ Widget tokens for `topbar.*` are `"workspaces"`, `"clock"`, `"player"`, `"memory
 | `island.showTranscript` | bool | `true` | Show the live dictation text next to the waveform. |
 | `island.showWorkspace` | bool | `true` | Show the workspace number badge in the collapsed Island. |
 | `island.wallpaperInIsland` | bool | `false` | Open the wallpaper picker inside the Island instead of the overlay (needs `wallpaper.enabled`). |
+| `tray.iconSize` | int | `16` | Size of each [tray](modules/topbar.md#system-tray) icon, in pixels. |
+| `tray.spacing` | int | `6` | Gap between tray icons. |
+| `tray.hidePassive` | bool | `false` | Hide tray items that report the Passive status. |
+| `tray.blacklist` | list of strings | `[]` | Tray item ids or titles that are never shown. |
+| `tray.pinned` | list of strings | `[]` | Tray item ids or titles shown first, in this order. |
+| `tray.collapse` | bool | `false` | Keep only pinned items in the bar and put the rest behind a "⋯" popover. |
 | `workspaces.defaultCount` | int | `5` | Workspace buttons always shown. |
 | `workspaces.maxCount` | int | `10` | Hard ceiling; the switcher grows up to it as you focus higher workspaces. The Settings window allows 1 to 20. |
 

@@ -62,7 +62,7 @@ Every option is configured from the Settings window (`Super + ,`), with themes, 
 
 ## Features
 
-- **Top bar** with workspace switcher, clock, memory, network, Bluetooth, battery and volume widgets, in zones you can rearrange.
+- **Top bar** with workspace switcher, clock, memory, network, Bluetooth, battery, volume and system tray widgets, in zones you can rearrange.
 - **Dynamic Island**, an optional pill at the top edge that replaces the bar, grows for events and opens into a popover.
 - **Application dock** with pinned and open apps, window previews on hover and auto-hide.
 - **Music player** for Spotify with album art, controls and a live audio waveform (CAVA), in the bar, the dock or the Island.

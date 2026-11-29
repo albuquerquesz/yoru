@@ -29,7 +29,7 @@ The default mode is `"bar"` (the [top bar](topbar.md)). By default the Island re
 
 **Popover.** Click the island (or use IPC) to open it; click again to close. It shows:
 
-- the usual workspace switcher,
+- the usual workspace switcher, with the [system tray](topbar.md#system-tray) next to it while any app has a tray icon (same click actions and menus as in the bar, following `modules.tray`),
 - a clock and date card,
 - a grid of quick tiles, three per row: volume (drag the bar, scroll, click to mute), network, Bluetooth (while a device is connected), memory, battery (with time remaining; hidden without a battery) and the current Spotify track (click to play/pause, scroll to skip).
 

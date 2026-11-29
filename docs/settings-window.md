@@ -20,7 +20,7 @@ The sidebar has five groups and 18 pages. Seven of them have a subpage (written 
 |---|---|---|
 | Account | Profile (`profile`) | |
 | Shell | General (`general`), Appearance (`appearance`), Motion (`motion`), Keyboard shortcuts (`shortcuts`) | `appearance/customize`, `appearance/themes`, `motion/timing` |
-| Layout | Top bar (`topbar`), Dynamic Island (`island`), Dock (`dock`), Workspaces (`workspaces`), Displays (`displays`) | `topbar/size`, `island/shape`, `dock/size` |
+| Layout | Top bar (`topbar`), Dynamic Island (`island`), Dock (`dock`), Workspaces (`workspaces`), Displays (`displays`) | `topbar/tray`, `topbar/size`, `island/shape`, `dock/size` |
 | Modules | Player (`player`), Wallpapers (`wallpapers`), Voice dictation (`dictation`) | `wallpapers/size` |
 | System | Sound (`sound`), Network (`network`), Bluetooth (`bluetooth`), Performance (`performance`), Advanced (`advanced`) | |
 

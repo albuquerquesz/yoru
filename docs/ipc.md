@@ -37,7 +37,7 @@ qs -p ~/.config/quickshell/yoru ipc call settings close
 qs -p ~/.config/quickshell/yoru ipc call settings toggle
 ```
 
-`open` takes an optional page id. Pages: `profile`, `general`, `appearance`, `motion`, `shortcuts`, `topbar`, `island`, `dock`, `workspaces`, `displays`, `player`, `wallpapers`, `dictation`, `sound`, `network`, `bluetooth`, `performance` and `advanced`. Subpages use a slash: `appearance/customize`, `appearance/themes`, `motion/timing`, `topbar/size`, `island/shape`, `dock/size` and `wallpapers/size`. An unknown id opens a placeholder page, so check the spelling. With no argument it opens on the page you last used.
+`open` takes an optional page id. Pages: `profile`, `general`, `appearance`, `motion`, `shortcuts`, `topbar`, `island`, `dock`, `workspaces`, `displays`, `player`, `wallpapers`, `dictation`, `sound`, `network`, `bluetooth`, `performance` and `advanced`. Subpages use a slash: `appearance/customize`, `appearance/themes`, `motion/timing`, `topbar/tray`, `topbar/size`, `island/shape`, `dock/size` and `wallpapers/size`. An unknown id opens a placeholder page, so check the spelling. With no argument it opens on the page you last used.
 
 Bind example (also in [Installation](installation.md#open-the-settings-window)):
 
