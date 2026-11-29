@@ -108,6 +108,7 @@
       "size": "Picker size"
     },
     "topbar": {
+      "tray": "Tray items",
       "size": "Top bar size"
     },
     "dock": {
@@ -622,6 +623,10 @@
         "label": "Spacing",
         "description": "Gap between tray icons."
       },
+      "manage": {
+        "label": "Manage tray items",
+        "description": "Choose which apps show up, pin them and set their order."
+      },
       "hidePassive": {
         "label": "Hide passive items",
         "description": "Hide apps that report themselves as idle."
@@ -639,6 +644,16 @@
     "performance": {
       "label": "Performance profile",
       "description": "The active profile overrides the refresh interval."
+    },
+    "trayPage": {
+      "items": "Registered items",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "pinned": "Pinned order",
+      "pinnedEmpty": "No pinned items. Pinned items come first, in this order.",
+      "hiddenOffline": "Hidden, not running",
+      "noneNote": "No tray items are registered right now. Start an app that has a tray icon and it will appear here.",
+      "note": "Items are matched by their id or title. Pin an item to keep it in the bar when the tray is collapsed."
     },
     "size": {
       "label": "Size",

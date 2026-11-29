@@ -42,6 +42,11 @@ SettingsPage {
             title: I18n.tr("topbar.tray.hidePassive.label")
             description: I18n.tr("topbar.tray.hidePassive.description")
         }
+        NavRow {
+            title: I18n.tr("topbar.tray.manage.label")
+            description: I18n.tr("topbar.tray.manage.description")
+            target: "topbar/tray"
+        }
     }
 
     SettingsGroup {

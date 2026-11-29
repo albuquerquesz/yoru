@@ -108,6 +108,7 @@
       "size": "Tamanho do seletor"
     },
     "topbar": {
+      "tray": "Itens da bandeja",
       "size": "Tamanho da barra superior"
     },
     "dock": {
@@ -622,6 +623,10 @@
         "label": "Espaçamento",
         "description": "Espaço entre os ícones da bandeja."
       },
+      "manage": {
+        "label": "Gerenciar itens da bandeja",
+        "description": "Escolha quais apps aparecem, fixe-os e defina a ordem."
+      },
       "hidePassive": {
         "label": "Ocultar itens passivos",
         "description": "Oculta apps que se declaram inativos."
@@ -639,6 +644,16 @@
     "performance": {
       "label": "Perfil de desempenho",
       "description": "O perfil ativo sobrepõe o intervalo de atualização."
+    },
+    "trayPage": {
+      "items": "Itens registrados",
+      "pin": "Fixar",
+      "unpin": "Desafixar",
+      "pinned": "Ordem dos fixados",
+      "pinnedEmpty": "Nenhum item fixado. Os fixados vêm primeiro, nesta ordem.",
+      "hiddenOffline": "Ocultos, fora de execução",
+      "noneNote": "Nenhum item registrado na bandeja agora. Abra um app com ícone de bandeja e ele aparece aqui.",
+      "note": "Os itens são identificados pelo id ou pelo título. Fixe um item para mantê-lo na barra quando a bandeja estiver recolhida."
     },
     "size": {
       "label": "Tamanho",
