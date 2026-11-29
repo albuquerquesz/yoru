@@ -64,6 +64,14 @@ JsonAdapter {
             property int defaultCount: 5
             property int maxCount: 10
         }
+        property JsonObject tray: JsonObject {
+            property int iconSize: 16
+            property int spacing: 6
+            property bool hidePassive: false // hide items that report the Passive status
+            property list<string> blacklist: [] // item ids/titles never shown
+            property list<string> pinned: [] // ids/titles shown first, in this order
+            property bool collapse: false // only pinned items stay in the bar; the rest go behind "⋯"
+        }
     }
 
     // One-switch memory/CPU presets. Every field besides `profile` is an optional

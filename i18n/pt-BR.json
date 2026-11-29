@@ -606,7 +606,8 @@
       "network": "Rede",
       "volume": "Volume",
       "battery": "Bateria",
-      "bluetooth": "Bluetooth"
+      "bluetooth": "Bluetooth",
+      "tray": "Bandeja"
     },
     "group": {
       "memory": "Widget de memória"

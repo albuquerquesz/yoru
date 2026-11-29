@@ -12,7 +12,7 @@ Column {
 
     readonly property var cfg: Appearance.sizing.settings
     readonly property var zones: ["left", "center", "right"]
-    readonly property var known: ["workspaces", "clock", "player", "memory", "network", "volume", "battery", "bluetooth"]
+    readonly property var known: ["workspaces", "clock", "player", "memory", "network", "volume", "battery", "bluetooth", "tray"]
     readonly property var glyphs: ({
         workspaces: "",
         clock: "",
@@ -21,7 +21,8 @@ Column {
         network: "",
         volume: "",
         battery: "",
-        bluetooth: ""
+        bluetooth: "",
+        tray: "󰀻"
     })
 
     width: parent ? parent.width : 0

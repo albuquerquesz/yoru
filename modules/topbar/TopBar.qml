@@ -40,6 +40,8 @@ PanelWindow {
             return batteryComponent;
         case "bluetooth":
             return bluetoothComponent;
+        case "tray":
+            return trayComponent;
         default:
             return null;
         }
@@ -117,6 +119,11 @@ PanelWindow {
         BluetoothIndicator {}
     }
 
+    Component {
+        id: trayComponent
+        Tray {}
+    }
+
     anchors {
         top: true
         left: true
@@ -151,6 +158,8 @@ PanelWindow {
                 delegate: Loader {
                     required property string modelData
                     sourceComponent: root.widgetComponent(modelData)
+                    // A widget that hides itself (battery, tray...) must not leave a gap.
+                    visible: item === null || item.visible
                 }
             }
         }
@@ -169,6 +178,8 @@ PanelWindow {
                 delegate: Loader {
                     required property string modelData
                     sourceComponent: root.widgetComponent(modelData)
+                    // A widget that hides itself (battery, tray...) must not leave a gap.
+                    visible: item === null || item.visible
                 }
             }
         }
@@ -188,6 +199,8 @@ PanelWindow {
                 delegate: Loader {
                     required property string modelData
                     sourceComponent: root.widgetComponent(modelData)
+                    // A widget that hides itself (battery, tray...) must not leave a gap.
+                    visible: item === null || item.visible
                 }
             }
         }
