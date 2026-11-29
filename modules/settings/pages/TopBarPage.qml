@@ -21,6 +21,30 @@ SettingsPage {
     ZoneEditor {}
 
     SettingsGroup {
+        title: I18n.tr("topbar.group.tray")
+
+        StepperRow {
+            path: "modules.tray.iconSize"
+            title: I18n.tr("topbar.tray.iconSize.label")
+            description: I18n.tr("topbar.tray.iconSize.description")
+            from: 8
+            to: 48
+        }
+        StepperRow {
+            path: "modules.tray.spacing"
+            title: I18n.tr("topbar.tray.spacing.label")
+            description: I18n.tr("topbar.tray.spacing.description")
+            from: 0
+            to: 24
+        }
+        SwitchRow {
+            path: "modules.tray.hidePassive"
+            title: I18n.tr("topbar.tray.hidePassive.label")
+            description: I18n.tr("topbar.tray.hidePassive.description")
+        }
+    }
+
+    SettingsGroup {
         title: I18n.tr("topbar.group.memory")
 
         SettingsRow {

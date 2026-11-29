@@ -610,7 +610,26 @@
       "tray": "Bandeja"
     },
     "group": {
-      "memory": "Widget de memória"
+      "memory": "Widget de memória",
+      "tray": "Bandeja"
+    },
+    "tray": {
+      "iconSize": {
+        "label": "Tamanho dos ícones",
+        "description": "Tamanho de cada ícone da bandeja."
+      },
+      "spacing": {
+        "label": "Espaçamento",
+        "description": "Espaço entre os ícones da bandeja."
+      },
+      "hidePassive": {
+        "label": "Ocultar itens passivos",
+        "description": "Oculta apps que se declaram inativos."
+      },
+      "collapse": {
+        "label": "Recolher em um menu",
+        "description": "Mantém só os itens fixados na barra e coloca o resto atrás de um botão ⋯."
+      }
     },
     "memoryPoll": {
       "label": "Intervalo de atualização",

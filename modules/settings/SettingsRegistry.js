@@ -19,7 +19,7 @@ var _groups = [
         { id: "shortcuts", icon: "󰌌", tint: "#8e8e93", keywords: [], i18n: ["shortcuts"], paths: [], source: "pages/ShortcutsPage.qml" },
     ] },
     { id: "layout", pages: [
-        { id: "topbar", icon: "", tint: "#5856d6", keywords: [], i18n: ["topbar"], paths: ["layout.topbar", "appearance.sizing.topbar"], source: "pages/TopBarPage.qml", subpages: [{ id: "topbar/size", i18n: ["topbar.sizePage"], source: "pages/TopBarSizePage.qml", paths: ["appearance.sizing.topbar"] }] },
+        { id: "topbar", icon: "", tint: "#5856d6", keywords: [], i18n: ["topbar"], paths: ["layout.topbar", "modules.tray", "appearance.sizing.topbar"], source: "pages/TopBarPage.qml", subpages: [{ id: "topbar/size", i18n: ["topbar.sizePage"], source: "pages/TopBarSizePage.qml", paths: ["appearance.sizing.topbar"] }] },
         { id: "island", icon: "", tint: "#2c2c2e", keywords: [], i18n: ["island"], paths: ["modules.island", "appearance.sizing.island", "layout.topbar.mode"], source: "pages/IslandPage.qml", subpages: [{ id: "island/shape", i18n: ["island.shapePage"], source: "pages/IslandShapePage.qml", paths: ["appearance.sizing.island"] }] },
         { id: "dock", icon: "", tint: "#0a84ff", keywords: [], i18n: ["dock"], paths: ["layout.dock", "appearance.sizing.dock"], source: "pages/DockPage.qml", subpages: [{ id: "dock/size", i18n: ["dock.sizePage"], source: "pages/DockSizePage.qml", paths: ["appearance.sizing.dock"] }] },
         { id: "workspaces", icon: "", tint: "#30b0c7", keywords: [], i18n: ["workspaces"], paths: ["modules.workspaces"], source: "pages/WorkspacesPage.qml" },

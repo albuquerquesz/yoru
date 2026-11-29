@@ -610,7 +610,26 @@
       "tray": "Tray"
     },
     "group": {
-      "memory": "Memory widget"
+      "memory": "Memory widget",
+      "tray": "Tray"
+    },
+    "tray": {
+      "iconSize": {
+        "label": "Icon size",
+        "description": "Size of each tray icon."
+      },
+      "spacing": {
+        "label": "Spacing",
+        "description": "Gap between tray icons."
+      },
+      "hidePassive": {
+        "label": "Hide passive items",
+        "description": "Hide apps that report themselves as idle."
+      },
+      "collapse": {
+        "label": "Collapse into a menu",
+        "description": "Keep only pinned items in the bar and put the rest behind a ⋯ button."
+      }
     },
     "memoryPoll": {
       "label": "Refresh interval",
