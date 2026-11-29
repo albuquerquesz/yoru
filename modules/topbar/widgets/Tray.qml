@@ -1,12 +1,14 @@
 import QtQuick
 import Quickshell.Hyprland
 import qs.services
+import "tray"
+import "tray/consts/TrayConsts.js" as TrayConsts
 import "../../common"
 
 // System tray: one icon per StatusNotifierItem registered on the session bus
 // (see services/TrayService.qml for the filtering and ordering). Hidden while
 // there is nothing to show. `card: false` drops the background, for hosts that
-// provide their own (the Island popover).
+// provide their own (the Island popover). The popups and icons are in tray/.
 Item {
     id: root
 
@@ -17,14 +19,14 @@ Item {
     // Items behind the "⋯" button (only with modules.tray.collapse).
     readonly property var overflow: TrayService.overflowItems
     property bool overflowOpen: false
-    readonly property real hPadding: card ? 12 : 4
+    readonly property real hPadding: card ? TrayConsts.Widget.CARD_PADDING : TrayConsts.Widget.EMBEDDED_PADDING
 
     // The item whose menu is open, and the icon it hangs from.
     property var menuItem: null
     property Item menuAnchor: null
     readonly property bool menuOpen: menuItem !== null && menuAnchor !== null
     // A click on the bar clears the focus grab before it reaches the icon, so the
-    // click that closed a menu must not reopen it.
+    // click that closed a popup must not reopen it.
     property double closedAt: 0
 
     // Nothing to show: zero width (the top bar drops the slot) and hidden.
@@ -32,7 +34,7 @@ Item {
 
     visible: hasContent
     implicitWidth: hasContent ? row.implicitWidth + hPadding * 2 : 0
-    implicitHeight: card ? metrics.height + 15 : row.implicitHeight
+    implicitHeight: card ? metrics.height + TrayConsts.Widget.CARD_EXTRA_HEIGHT : row.implicitHeight
 
     function closeMenu() {
         if (menuOpen)
@@ -48,12 +50,27 @@ Item {
         closeMenu();
     }
 
+    function justClosed() {
+        return Date.now() - closedAt < TrayConsts.Widget.REOPEN_GUARD_MS;
+    }
+
+    function toggleMenu(item, anchor) {
+        if (menuItem === item) {
+            closeMenu();
+            return;
+        }
+        if (justClosed())
+            return;
+        menuItem = item;
+        menuAnchor = anchor;
+    }
+
     function toggleOverflow() {
         if (overflowOpen) {
             closeAll();
             return;
         }
-        if (Date.now() - closedAt < 250)
+        if (justClosed())
             return;
         overflowOpen = true;
     }
@@ -61,17 +78,6 @@ Item {
     // The overflow popover cannot outlive its items.
     onOverflowChanged: if (overflow.length === 0)
         overflowOpen = false
-
-    function toggleMenu(item, anchor) {
-        if (menuItem === item) {
-            closeMenu();
-            return;
-        }
-        if (Date.now() - closedAt < 250)
-            return;
-        menuItem = item;
-        menuAnchor = anchor;
-    }
 
     TextMetrics {
         id: metrics
@@ -106,34 +112,13 @@ Item {
             }
         }
 
-        // "⋯": opens the popover with the collapsed items.
-        Item {
+        TrayMoreButton {
             id: moreButton
 
             visible: root.overflow.length > 0
-            width: root.cfg.iconSize + 8
-            height: root.cfg.iconSize + 8
-
-            Rectangle {
-                anchors.fill: parent
-                radius: Appearance.sizing.topbar.cardRadius / 2
-                color: moreArea.containsMouse || root.overflowOpen ? Appearance.colors.hoverSoft : "transparent"
-            }
-            Text {
-                anchors.centerIn: parent
-                text: "⋯"
-                color: Appearance.colors.textPrimary
-                font.family: Appearance.fonts.primary
-                font.pixelSize: Appearance.fonts.sizes.base
-                font.bold: true
-            }
-            MouseArea {
-                id: moreArea
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: root.toggleOverflow()
-            }
+            iconSize: root.cfg.iconSize
+            open: root.overflowOpen
+            onClicked: root.toggleOverflow()
         }
     }
 

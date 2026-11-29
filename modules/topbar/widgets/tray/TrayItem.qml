@@ -1,7 +1,8 @@
 import QtQuick
 import Quickshell.Services.SystemTray
 import Quickshell.Widgets
-import "../../common"
+import "../../../common"
+import "consts/TrayConsts.js" as TrayConsts
 
 // One tray icon. Left click activates (or opens the menu for menu-only items),
 // right click opens the menu, middle click is the secondary action, the wheel
@@ -19,8 +20,8 @@ Item {
     readonly property bool attention: item.status === Status.NeedsAttention
     readonly property bool passive: item.status === Status.Passive
 
-    implicitWidth: iconSize + 8
-    implicitHeight: iconSize + 8
+    implicitWidth: iconSize + TrayConsts.Item.HIT_PADDING
+    implicitHeight: iconSize + TrayConsts.Item.HIT_PADDING
 
     Rectangle {
         anchors.fill: parent
@@ -32,15 +33,15 @@ Item {
         anchors.centerIn: parent
         implicitSize: root.iconSize
         source: root.item.icon
-        opacity: root.passive ? 0.55 : 1
+        opacity: root.passive ? TrayConsts.Item.PASSIVE_OPACITY : 1
     }
 
     // NeedsAttention: accent dot on the icon's corner.
     Rectangle {
         visible: root.attention
-        width: 7
-        height: 7
-        radius: 3.5
+        width: TrayConsts.Item.ATTENTION_DOT
+        height: TrayConsts.Item.ATTENTION_DOT
+        radius: TrayConsts.Item.ATTENTION_DOT / 2
         color: Appearance.colors.accent
         border.width: 1
         border.color: Appearance.colors.shellSurface
@@ -53,7 +54,7 @@ Item {
     // Hover label, after the cursor rests for a moment and no menu is open.
     Timer {
         id: tipDelay
-        interval: 500
+        interval: TrayConsts.Tooltip.DELAY_MS
         running: area.containsMouse && !root.menuOpen
     }
     TrayTooltip {
