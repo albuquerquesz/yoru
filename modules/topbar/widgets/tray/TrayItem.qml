@@ -13,6 +13,9 @@ Item {
     required property var item // SystemTrayItem
     property int iconSize: 16
     property bool menuOpen: false
+    // Clickable margin around the icon, and the hover label (the Island shows names instead).
+    property int hitPadding: TrayConsts.Item.HIT_PADDING
+    property bool showTooltip: true
 
     signal menuToggled(var item, Item anchor)
     signal activated
@@ -20,8 +23,8 @@ Item {
     readonly property bool attention: item.status === Status.NeedsAttention
     readonly property bool passive: item.status === Status.Passive
 
-    implicitWidth: iconSize + TrayConsts.Item.HIT_PADDING
-    implicitHeight: iconSize + TrayConsts.Item.HIT_PADDING
+    implicitWidth: iconSize + hitPadding
+    implicitHeight: iconSize + hitPadding
 
     Rectangle {
         anchors.fill: parent
@@ -55,11 +58,11 @@ Item {
     Timer {
         id: tipDelay
         interval: TrayConsts.Tooltip.DELAY_MS
-        running: area.containsMouse && !root.menuOpen
+        running: root.showTooltip && area.containsMouse && !root.menuOpen
     }
     TrayTooltip {
         anchorItem: root
-        shown: tipDelay.running === false && area.containsMouse && !root.menuOpen
+        shown: root.showTooltip && tipDelay.running === false && area.containsMouse && !root.menuOpen
         title: root.item.tooltipTitle || root.item.title
         description: root.item.tooltipDescription
     }

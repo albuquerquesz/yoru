@@ -123,6 +123,9 @@
     }
   },
   "island": {
+    "tray": {
+      "title": "Bandeja"
+    },
     "note": {
       "barMode": "Estas opções valem quando a barra superior está no modo Island."
     },
@@ -626,6 +629,14 @@
       "manage": {
         "label": "Gerenciar itens da bandeja",
         "description": "Escolha quais apps aparecem, fixe-os e defina a ordem."
+      },
+      "islandIconSize": {
+        "label": "Tamanho dos ícones na Island",
+        "description": "Tamanho dos ícones da bandeja na Island aberta."
+      },
+      "islandLabels": {
+        "label": "Nomes na Island",
+        "description": "Mostra o nome de cada app embaixo do ícone na Island aberta."
       },
       "hidePassive": {
         "label": "Ocultar itens passivos",

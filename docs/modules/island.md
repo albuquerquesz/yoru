@@ -29,9 +29,11 @@ The default mode is `"bar"` (the [top bar](topbar.md)). By default the Island re
 
 **Popover.** Click the island (or use IPC) to open it; click again to close. It shows:
 
-- the usual workspace switcher, with the [system tray](topbar.md#system-tray) next to it while any app has a tray icon (same click actions and menus as in the bar, following `modules.tray`),
+- the usual workspace switcher,
 - a clock and date card,
 - a grid of quick tiles, three per row: volume (drag the bar, scroll, click to mute), network, Bluetooth (while a device is connected), memory, battery (with time remaining; hidden without a battery) and the current Spotify track (click to play/pause, scroll to skip).
+
+**Tray.** While any app has a tray icon, the bottom of the popover has a "Tray" section: the apps as a grid of large icons (up to six per row) with their names under them. Left click, right click (menu), middle click and scroll work as in the [bar tray](topbar.md#system-tray), and `modules.tray` (`blacklist`, `pinned`, `hidePassive`) applies; `collapse` does not, since the popover already is the compact view. The icon size is `modules.tray.islandIconSize` (default `28`) and `islandLabels` toggles the names. While one of these menus is open the Island stays open, even if the cursor leaves it (a tray menu is its own window), and goes back to its normal behavior when the menu closes.
 
 **Wallpaper picker.** With `wallpaperInIsland` on (and the [wallpaper picker](wallpaper.md) enabled), the picker opens as a row of previews inside the Island: arrows or Tab to move, Enter to apply, Esc to close.
 

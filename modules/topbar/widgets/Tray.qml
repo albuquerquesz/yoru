@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell.Hyprland
 import qs.services
 import "tray"
 import "tray/consts/TrayConsts.js" as TrayConsts
@@ -21,14 +20,6 @@ Item {
     property bool overflowOpen: false
     readonly property real hPadding: card ? TrayConsts.Widget.CARD_PADDING : TrayConsts.Widget.EMBEDDED_PADDING
 
-    // The item whose menu is open, and the icon it hangs from.
-    property var menuItem: null
-    property Item menuAnchor: null
-    readonly property bool menuOpen: menuItem !== null && menuAnchor !== null
-    // A click on the bar clears the focus grab before it reaches the icon, so the
-    // click that closed a popup must not reopen it.
-    property double closedAt: 0
-
     // Nothing to show: zero width (the top bar drops the slot) and hidden.
     readonly property bool hasContent: items.length > 0 || overflow.length > 0
 
@@ -36,41 +27,12 @@ Item {
     implicitWidth: hasContent ? row.implicitWidth + hPadding * 2 : 0
     implicitHeight: card ? metrics.height + TrayConsts.Widget.CARD_EXTRA_HEIGHT : row.implicitHeight
 
-    function closeMenu() {
-        if (menuOpen)
-            closedAt = Date.now();
-        menuItem = null;
-        menuAnchor = null;
-    }
-
-    function closeAll() {
-        if (menuOpen || overflowOpen)
-            closedAt = Date.now();
-        overflowOpen = false;
-        closeMenu();
-    }
-
-    function justClosed() {
-        return Date.now() - closedAt < TrayConsts.Widget.REOPEN_GUARD_MS;
-    }
-
-    function toggleMenu(item, anchor) {
-        if (menuItem === item) {
-            closeMenu();
-            return;
-        }
-        if (justClosed())
-            return;
-        menuItem = item;
-        menuAnchor = anchor;
-    }
-
     function toggleOverflow() {
         if (overflowOpen) {
-            closeAll();
+            host.closeAll();
             return;
         }
-        if (justClosed())
+        if (host.justClosed())
             return;
         overflowOpen = true;
     }
@@ -107,8 +69,8 @@ Item {
 
                 item: modelData
                 iconSize: root.cfg.iconSize
-                menuOpen: root.menuItem === modelData
-                onMenuToggled: (it, anchor) => root.toggleMenu(it, anchor)
+                menuOpen: host.menuItem === modelData
+                onMenuToggled: (it, anchor) => host.toggleMenu(it, anchor)
             }
         }
 
@@ -130,24 +92,19 @@ Item {
         items: root.overflow
         iconSize: root.cfg.iconSize
         spacing: root.cfg.spacing
-        menuItem: root.menuItem
-        onMenuToggled: (it, anchor) => root.toggleMenu(it, anchor)
-        onItemActivated: root.closeAll()
+        menuItem: host.menuItem
+        onMenuToggled: (it, anchor) => host.toggleMenu(it, anchor)
+        onItemActivated: host.closeAll()
     }
 
-    TrayMenu {
-        id: menu
+    TrayMenuHost {
+        id: host
 
-        anchorItem: root.menuAnchor
-        menuHandle: root.menuItem ? root.menuItem.menu : null
-        isOpen: root.menuOpen
-        onCloseRequested: root.closeAll()
+        extraWindows: [overflowPopup]
+        extraOpen: root.overflowOpen
+        onAllClosed: root.overflowOpen = false
     }
 
-    // One grab for the menu and the overflow popover: a click anywhere else closes both.
-    HyprlandFocusGrab {
-        windows: [menu, overflowPopup]
-        active: root.menuOpen || root.overflowOpen
-        onCleared: root.closeAll()
-    }
+    // The Island keeps itself open while a menu is open.
+    readonly property bool menuOpen: host.menuOpen
 }

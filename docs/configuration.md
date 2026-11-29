@@ -120,6 +120,8 @@ Widget tokens for `topbar.*` are `"workspaces"`, `"clock"`, `"player"`, `"memory
 | `island.wallpaperInIsland` | bool | `false` | Open the wallpaper picker inside the Island instead of the overlay (needs `wallpaper.enabled`). |
 | `tray.iconSize` | int | `16` | Size of each [tray](modules/topbar.md#system-tray) icon, in pixels. |
 | `tray.spacing` | int | `6` | Gap between tray icons. |
+| `tray.islandIconSize` | int | `28` | Size of the tray icons in the opened [Island](modules/island.md) popover. |
+| `tray.islandLabels` | bool | `true` | Show each app's name under its icon in the Island popover. |
 | `tray.hidePassive` | bool | `false` | Hide tray items that report the Passive status. |
 | `tray.blacklist` | list of strings | `[]` | Tray item ids or titles that are never shown. |
 | `tray.pinned` | list of strings | `[]` | Tray item ids or titles shown first, in this order. |

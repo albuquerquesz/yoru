@@ -123,6 +123,9 @@
     }
   },
   "island": {
+    "tray": {
+      "title": "Tray"
+    },
     "note": {
       "barMode": "These options apply when the top bar is in Island mode."
     },
@@ -626,6 +629,14 @@
       "manage": {
         "label": "Manage tray items",
         "description": "Choose which apps show up, pin them and set their order."
+      },
+      "islandIconSize": {
+        "label": "Icon size in the Island",
+        "description": "Size of the tray icons in the opened Island."
+      },
+      "islandLabels": {
+        "label": "Names in the Island",
+        "description": "Show each app's name under its icon in the opened Island."
       },
       "hidePassive": {
         "label": "Hide passive items",

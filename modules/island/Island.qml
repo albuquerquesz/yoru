@@ -36,7 +36,9 @@ PanelWindow {
 
     readonly property bool hovered: pillHover.hovered
     readonly property bool recording: SpeechState.state === "recording"
-    readonly property bool opened: open || (cfg.expandOnHover && hovered)
+    // The popover asks to stay open while one of its own windows (a tray menu) is open.
+    readonly property bool keepOpen: content.item && content.item.keepOpen === true
+    readonly property bool opened: open || keepOpen || (cfg.expandOnHover && hovered)
     readonly property int workspaceId: Hyprland.focusedWorkspace?.id ?? 1
 
     readonly property bool wallpaperPicker: cfg.wallpaperInIsland && Settings.modules.wallpaper.enabled && WallpaperState.visible
@@ -179,7 +181,7 @@ PanelWindow {
     Timer {
         id: leaveTimer
         interval: 900
-        running: root.open && !root.hovered && root.cfg.closeOnLeave
+        running: root.open && !root.hovered && !root.keepOpen && root.cfg.closeOnLeave
         onTriggered: root.open = false
     }
 

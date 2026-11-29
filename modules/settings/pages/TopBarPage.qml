@@ -37,6 +37,18 @@ SettingsPage {
             from: 0
             to: 24
         }
+        StepperRow {
+            path: "modules.tray.islandIconSize"
+            title: I18n.tr("topbar.tray.islandIconSize.label")
+            description: I18n.tr("topbar.tray.islandIconSize.description")
+            from: 16
+            to: 48
+        }
+        SwitchRow {
+            path: "modules.tray.islandLabels"
+            title: I18n.tr("topbar.tray.islandLabels.label")
+            description: I18n.tr("topbar.tray.islandLabels.description")
+        }
         SwitchRow {
             path: "modules.tray.hidePassive"
             title: I18n.tr("topbar.tray.hidePassive.label")
